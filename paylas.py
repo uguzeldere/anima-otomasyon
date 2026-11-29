@@ -199,6 +199,7 @@ def yayinla(dosya, url):
     git("config", "user.email", "anima-bot@users.noreply.github.com")
     git("add", str(dosya))
     git("commit", "-m", f"pin: {Path(dosya).name}")
+    git("pull", "--rebase")  # CI'da baska commit (gecmis/resim) araya girdiyse
     git("push")
     for _ in range(24):  # raw linki aktif olana kadar bekle (en fazla 2 dk)
         if requests.head(url, timeout=20).status_code == 200:
